@@ -1,0 +1,2539 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Meta SEO & Pratinjau Tautan -->
+  <title>Taalum.id — Belajar Arab, titik demi titik.</title>
+  <meta
+    name="description"
+    content="Les bahasa Arab yang bertahap, ramah pemula, dan teliti pada kaidah. Daftar kelas, lihat jadwal, biaya, dan materi gratis dari @taalum.id."
+  />
+  <meta property="og:title" content="Taalum.id — Belajar Arab, titik demi titik." />
+  <meta
+    property="og:description"
+    content="Les bahasa Arab yang bertahap, ramah pemula, dan teliti pada kaidah."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#004AAD" />
+
+  <!-- Google Fonts: Barlow (judul & isi) dan Tajawal (teks Arab) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Tajawal:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =========================================================
+       1. VARIABEL WARNA & DESIGN TOKENS (MODE TERANG DEFAULT)
+       ========================================================= */
+    :root {
+      --taalum-blue: #004AAD;
+      --taalum-blue-hover: #003B8A;
+      --taalum-midnight: #0A2150;
+      --taalum-yellow: #FFC43D;
+      --taalum-yellow-hover: #F2B222;
+      --taalum-white: #FFFFFF;
+
+      --bg-page: #F4F7FD;
+      --bg-card: #FFFFFF;
+      --bg-card-hover: #F8FAFF;
+      --bg-badge: #E8F0FC;
+      --border-subtle: #D8E2F3;
+      --border-strong: #B8CBE8;
+
+      --text-primary: #0A2150;
+      --text-secondary: #354A73; /* Kontras > 7:1 terhadap #F4F7FD dan #FFFFFF */
+      --text-on-primary: #FFFFFF;
+      --text-on-yellow: #0A2150; /* Kontras > 10:1 terhadap #FFC43D */
+
+      --primary-btn-bg: #004AAD;
+      --primary-btn-hover: #003B8A;
+      --nuqta-body: #004AAD;
+      --ornament-color: #004AAD;
+
+      --shadow-soft: 0 8px 24px rgba(10, 33, 80, 0.06);
+      --shadow-primary: 0 10px 22px rgba(0, 74, 173, 0.22);
+
+      --radius-card: 22px;
+      --radius-btn: 20px;
+      --radius-sm: 14px;
+
+      --font-sans: 'Barlow', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-arabic: 'Tajawal', 'Traditional Arabic', Tahoma, Arial, sans-serif;
+    }
+
+    /* =========================================================
+       2. MODE GELAP OTOMATIS (prefers-color-scheme) & MANUAL
+       ========================================================= */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg-page: #071533;
+        --bg-card: #0E234E;
+        --bg-card-hover: #142E63;
+        --bg-badge: #16336E;
+        --border-subtle: #1F3D7A;
+        --border-strong: #2E549E;
+
+        --text-primary: #F4F7FD;
+        --text-secondary: #B9C9E8; /* Kontras > 9:1 terhadap #0E234E */
+        --text-on-primary: #FFFFFF;
+        --text-on-yellow: #0A2150;
+
+        --primary-btn-bg: #155CC0; /* Tetap bernuansa Biru Taalum dengan kontras > 6:1 */
+        --primary-btn-hover: #1D6AD6;
+        --nuqta-body: #2B7AE8;
+        --ornament-color: #FFC43D;
+
+        --shadow-soft: 0 10px 26px rgba(2, 8, 22, 0.35);
+        --shadow-primary: 0 10px 24px rgba(21, 92, 192, 0.32);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg-page: #071533;
+      --bg-card: #0E234E;
+      --bg-card-hover: #142E63;
+      --bg-badge: #16336E;
+      --border-subtle: #1F3D7A;
+      --border-strong: #2E549E;
+
+      --text-primary: #F4F7FD;
+      --text-secondary: #B9C9E8;
+      --text-on-primary: #FFFFFF;
+      --text-on-yellow: #0A2150;
+
+      --primary-btn-bg: #155CC0;
+      --primary-btn-hover: #1D6AD6;
+      --nuqta-body: #2B7AE8;
+      --ornament-color: #FFC43D;
+
+      --shadow-soft: 0 10px 26px rgba(2, 8, 22, 0.35);
+      --shadow-primary: 0 10px 24px rgba(21, 92, 192, 0.32);
+    }
+
+    /* =========================================================
+       3. RESET & TATA LETAK UTAMA (MOBILE-FIRST 390-430PX)
+       ========================================================= */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      display: flex;
+      justify-content: center;
+      padding: 20px 16px 40px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Kontainer utama mobile-first */
+    .page-shell {
+      width: 100%;
+      max-width: 420px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      transition: max-width 0.25s ease;
+    }
+
+    .page-shell.is-manager {
+      max-width: 640px;
+    }
+
+    /* Fokus aksesibilitas untuk keyboard */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 3px solid var(--taalum-yellow);
+      outline-offset: 2px;
+    }
+
+    /* =========================================================
+       4. BARIS ATAS: TOMBOL MODE KELOLA & UBAH TEMA
+       ========================================================= */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: -12px;
+    }
+
+    .top-bar.is-right-only {
+      justify-content: flex-end;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .pill-btn--active {
+      background-color: var(--primary-btn-bg);
+      border-color: var(--primary-btn-bg);
+      color: var(--text-on-primary);
+    }
+
+    .pill-btn--active:hover {
+      background-color: var(--primary-btn-hover);
+      border-color: var(--primary-btn-hover);
+      color: var(--text-on-primary);
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    /* =========================================================
+       5. HEADER BRAND
+       ========================================================= */
+    .brand-header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 6px 4px;
+    }
+
+    .logo-wrap {
+      width: 92px;
+      height: 92px;
+      margin-bottom: 16px;
+      border-radius: 24px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .brand-name {
+      margin: 0;
+      font-size: 1.625rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .tagline-row {
+      margin: 6px 0 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .arabic-word {
+      font-family: var(--font-arabic);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--taalum-blue);
+      background-color: var(--bg-badge);
+      padding: 2px 12px 3px;
+      border-radius: 999px;
+      line-height: 1.4;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .arabic-word {
+        color: var(--taalum-yellow);
+      }
+    }
+
+    :root[data-theme="dark"] .arabic-word {
+      color: var(--taalum-yellow);
+    }
+
+    .brand-desc {
+      margin: 12px auto 0;
+      max-width: 340px;
+      font-size: 0.96875rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* Ornamen titik/belah ketupat khas logo */
+    .diamond-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .diamond-dot {
+      width: 7px;
+      height: 7px;
+      background-color: var(--ornament-color);
+      transform: rotate(45deg);
+      border-radius: 1.5px;
+      opacity: 0.35;
+    }
+
+    .diamond-dot--accent {
+      width: 9px;
+      height: 9px;
+      background-color: var(--taalum-yellow);
+      opacity: 1;
+    }
+
+    /* =========================================================
+       6. TOMBOL UTAMA & DAFTAR TAUTAN
+       ========================================================= */
+    .links-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Tombol CTA Utama (Besar, Biru Taalum) */
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      min-height: 58px;
+      padding: 14px 20px;
+      border-radius: var(--radius-btn);
+      background-color: var(--primary-btn-bg);
+      color: var(--text-on-primary);
+      text-decoration: none;
+      font-size: 1.0625rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      box-shadow: var(--shadow-primary);
+      transition: transform 0.16s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-btn-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary-content {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background-color: rgba(255, 255, 255, 0.16);
+      flex-shrink: 0;
+    }
+
+    /* Tombol Tautan Sekunder (Putih, Bergaris) */
+    .btn-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 18px;
+      border-radius: var(--radius-btn);
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--border-subtle);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-link:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--taalum-blue);
+      transform: translateY(-1px);
+    }
+
+    .btn-link:active {
+      transform: translateY(0);
+    }
+
+    .btn-link-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .link-icon-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background-color: var(--bg-badge);
+      color: var(--taalum-blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .link-icon-box {
+        color: var(--taalum-yellow);
+      }
+      :root:not([data-theme="light"]) .btn-link:hover {
+        border-color: var(--taalum-yellow);
+      }
+    }
+
+    :root[data-theme="dark"] .link-icon-box {
+      color: var(--taalum-yellow);
+    }
+
+    :root[data-theme="dark"] .btn-link:hover {
+      border-color: var(--taalum-yellow);
+    }
+
+    .chevron-icon {
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .btn-link:hover .chevron-icon,
+    .btn-primary:hover .chevron-icon {
+      transform: translateX(3px);
+    }
+
+    /* =========================================================
+       7. BAGIAN "MULAI DARI SINI" (3 KARTU KELAS + MASKOT NUQTA)
+       ========================================================= */
+    .classes-section {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 4px;
+    }
+
+    .nuqta-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .section-title-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .section-subtitle {
+      margin: 2px 0 0;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .class-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .class-card {
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .class-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .class-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--taalum-blue);
+      background-color: var(--bg-badge);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .class-label {
+        color: var(--taalum-yellow);
+      }
+    }
+
+    :root[data-theme="dark"] .class-label {
+      color: var(--taalum-yellow);
+    }
+
+    .class-label-dot {
+      width: 6px;
+      height: 6px;
+      background-color: currentColor;
+      transform: rotate(45deg);
+      border-radius: 1px;
+    }
+
+    .class-name {
+      margin: 0;
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .class-desc {
+      margin: 4px 0 0;
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Tombol sekunder Kuning Nuqta dengan kontras tinggi */
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--taalum-yellow);
+      color: var(--text-on-yellow);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      transition: background-color 0.2s ease, transform 0.16s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--taalum-yellow-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary:active {
+      transform: translateY(0);
+    }
+
+    /* =========================================================
+       8. FOOTER
+       ========================================================= */
+    .site-footer {
+      margin-top: 8px;
+      padding-top: 20px;
+      border-top: 1.5px solid var(--border-subtle);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-handle {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .footer-tagline {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================
+       9. KOTAK PESAN (TOAST) UNTUK TAUTAN PLACEHOLDER
+       ========================================================= */
+    .toast-banner {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translate(-50%, 16px);
+      width: calc(100% - 32px);
+      max-width: 400px;
+      background-color: var(--taalum-midnight);
+      color: #FFFFFF;
+      border: 1.5px solid var(--taalum-yellow);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 0.875rem;
+      line-height: 1.45;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 100;
+    }
+
+    .toast-banner.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+      pointer-events: auto;
+    }
+
+    .toast-title {
+      display: block;
+      font-weight: 700;
+      color: var(--taalum-yellow);
+      margin-bottom: 2px;
+    }
+
+    /* =========================================================
+       9B. HALAMAN KELOLA (MANAGER PAGE)
+       ========================================================= */
+    .manager-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .manager-banner {
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .manager-banner-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .manager-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .manager-note {
+      margin: 4px 0 0;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .manager-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-export {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background-color: var(--primary-btn-bg);
+      color: var(--text-on-primary);
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.16s ease;
+    }
+
+    .btn-export:hover {
+      background-color: var(--primary-btn-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--border-strong);
+      background-color: var(--bg-card-hover);
+    }
+
+    .btn-danger-outline {
+      border-color: #D94848;
+      color: #C93030;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .btn-danger-outline {
+        color: #FF8A8A;
+        border-color: #B84242;
+      }
+    }
+
+    :root[data-theme="dark"] .btn-danger-outline {
+      color: #FF8A8A;
+      border-color: #B84242;
+    }
+
+    /* Tab navigasi di Manager */
+    .manager-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 6px;
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      border: none;
+      border-radius: 13px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .tab-btn.is-active {
+      background-color: var(--taalum-yellow);
+      color: var(--text-on-yellow);
+    }
+
+    /* Kartu formulir & item editor */
+    .editor-card {
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .editor-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .editor-card-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .item-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-action-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-subtle);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .icon-action-btn:hover:not(:disabled) {
+      border-color: var(--taalum-blue);
+    }
+
+    .icon-action-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .icon-action-btn--delete {
+      color: #C93030;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .icon-action-btn--delete {
+        color: #FF8A8A;
+      }
+    }
+
+    :root[data-theme="dark"] .icon-action-btn--delete {
+      color: #FF8A8A;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .field-grid--2col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .field-input,
+    .field-textarea,
+    .field-select {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border-subtle);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .field-textarea {
+      min-height: 78px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .field-input:focus,
+    .field-textarea:focus,
+    .field-select:focus {
+      border-color: var(--taalum-blue);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--taalum-blue);
+      cursor: pointer;
+    }
+
+    .btn-add-item {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 50px;
+      border-radius: var(--radius-btn);
+      border: 2px dashed var(--border-strong);
+      background-color: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-add-item:hover {
+      background-color: var(--bg-card);
+      border-color: var(--taalum-blue);
+    }
+
+    /* Kartu Login Pengelola & Indikator Status Cloud */
+    .login-card {
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .login-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .login-icon-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background-color: var(--bg-badge);
+      color: var(--taalum-blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .login-icon-badge {
+        color: var(--taalum-yellow);
+      }
+    }
+
+    :root[data-theme="dark"] .login-icon-badge {
+      color: var(--taalum-yellow);
+    }
+
+    .login-error {
+      margin: 0;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #C93030;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .login-error {
+        color: #FF8A8A;
+      }
+    }
+
+    :root[data-theme="dark"] .login-error {
+      color: #FF8A8A;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background-color: var(--bg-badge);
+      color: var(--taalum-blue);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: currentColor;
+    }
+
+    .status-pill--online {
+      background-color: #E3F6EC;
+      color: #137347;
+    }
+
+    .status-pill--pending {
+      background-color: #FFF4D6;
+      color: #8A5A00;
+    }
+
+    .route-hint-box {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .route-hint-box code {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Sakelar Aktif / Sembunyikan & Alat Bantu WhatsApp di Manager */
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .switch-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--taalum-blue);
+      cursor: pointer;
+    }
+
+    .editor-card.is-muted {
+      opacity: 0.68;
+      border-style: dashed;
+    }
+
+    .wa-helper-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 4px;
+    }
+
+    .btn-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-subtle);
+      background-color: var(--bg-badge);
+      color: var(--taalum-blue);
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-mini:hover {
+      border-color: var(--taalum-blue);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .btn-mini {
+        color: var(--taalum-yellow);
+      }
+      :root:not([data-theme="light"]) .btn-mini:hover {
+        border-color: var(--taalum-yellow);
+      }
+    }
+
+    :root[data-theme="dark"] .btn-mini {
+      color: var(--taalum-yellow);
+    }
+
+    :root[data-theme="dark"] .btn-mini:hover {
+      border-color: var(--taalum-yellow);
+    }
+
+    .field-hint {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* =========================================================
+       10. ANIMASI HALUS (MENGHORMATI prefers-reduced-motion)
+       ========================================================= */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-in {
+      animation: fadeUp 0.45s ease both;
+    }
+
+    .delay-1 { animation-delay: 0.06s; }
+    .delay-2 { animation-delay: 0.12s; }
+    .delay-3 { animation-delay: 0.18s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-in {
+        animation: none;
+      }
+      * {
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Penyesuaian ringan untuk layar desktop yang lebih lebar */
+    @media (min-width: 640px) {
+      body {
+        padding-top: 36px;
+        padding-bottom: 56px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main id="pageShell" class="page-shell">
+    <!-- Baris atas: hanya pengalih tema (tombol kelola disembunyikan dari publik) -->
+    <div id="topBar" class="top-bar is-right-only">
+      <button
+        type="button"
+        id="themeToggle"
+        class="pill-btn"
+        aria-label="Ubah tema tampilan"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <span id="themeLabel">Tema</span>
+      </button>
+    </div>
+
+    <!-- =======================================================
+         TAMPILAN PENGUNJUNG (LINK IN BIO)
+         ======================================================= -->
+    <div id="publicView" style="display: flex; flex-direction: column; gap: 24px;">
+      <!-- BAGIAN 1: HEADER BRAND -->
+      <header class="brand-header animate-in">
+        <div class="logo-wrap" aria-label="Logo Taalum.id">
+          <svg class="logo-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="logoTitle">
+            <title id="logoTitle">Logo Taalum.id</title>
+            <rect x="0" y="0" width="120" height="120" rx="28" fill="#004AAD" />
+            <path d="M26 52 L43 47 L43 73 L77 73 L77 47 L94 47 L94 87 L26 87 Z" fill="#FFFFFF" />
+            <path d="M60 21 L71 32 L60 43 L49 32 Z" fill="#FFFFFF" />
+            <path d="M49 44 L53.5 39.5 L60 46 L66.5 39.5 L71 44 L60 55 Z" fill="#FFFFFF" />
+          </svg>
+        </div>
+
+        <h1 id="publicBrandName" class="brand-name">Taalum.id</h1>
+
+        <p class="tagline-row">
+          <span id="publicTagline">Belajar Arab, titik demi titik.</span>
+          <span id="publicArabic" class="arabic-word" lang="ar" dir="rtl">تعلُّم</span>
+        </p>
+
+        <p id="publicDesc" class="brand-desc">
+          Les bahasa Arab yang bertahap, ramah pemula, dan teliti pada kaidah.
+        </p>
+
+        <div class="diamond-divider" aria-hidden="true">
+          <span class="diamond-dot"></span>
+          <span class="diamond-dot diamond-dot--accent"></span>
+          <span class="diamond-dot"></span>
+        </div>
+      </header>
+
+      <!-- BAGIAN 2 & 3: TOMBOL UTAMA & TAUTAN PENTING (DIRENDER DINAMIS) -->
+      <nav id="publicLinksNav" class="links-section animate-in delay-1" aria-label="Tautan utama Taalum.id"></nav>
+
+      <!-- BAGIAN 4: MULAI DARI SINI (3 KARTU KELAS, DIRENDER DINAMIS) -->
+      <section id="publicClassesSection" class="classes-section animate-in delay-2" aria-labelledby="mulaiDariSiniHeading">
+        <div class="section-header">
+          <div class="nuqta-badge" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 5 L37 18 L24 31 L11 18 Z" fill="var(--nuqta-body)" />
+              <path d="M11 31 L15.5 26.5 L24 35 L32.5 26.5 L37 31 L24 44 Z" fill="#FFC43D" />
+            </svg>
+          </div>
+
+          <div class="section-title-group">
+            <h2 id="mulaiDariSiniHeading" class="section-title">Mulai dari sini</h2>
+            <p id="publicClassesSubtitle" class="section-subtitle">Pilih program yang paling pas dengan tahap belajarmu.</p>
+          </div>
+        </div>
+
+        <div id="publicClassesGrid" class="class-grid"></div>
+      </section>
+
+      <!-- BAGIAN 5: FOOTER -->
+      <footer class="site-footer animate-in delay-3">
+        <div class="diamond-divider" style="margin-top: 0; margin-bottom: 6px;" aria-hidden="true">
+          <span class="diamond-dot"></span>
+          <span class="diamond-dot diamond-dot--accent"></span>
+          <span class="diamond-dot"></span>
+        </div>
+        <p id="publicFooterHandle" class="footer-handle" style="cursor: default; user-select: none;">@taalum.id</p>
+        <p id="publicFooterTagline" class="footer-tagline">Belajar Arab, titik demi titik.</p>
+      </footer>
+    </div>
+
+    <!-- =======================================================
+         TAMPILAN LOGIN PENGELOLA (RUTE #/kelola)
+         ======================================================= -->
+    <section id="loginView" class="login-card is-hidden" aria-label="Login Pengelola Taalum.id">
+      <div class="login-head">
+        <div class="login-icon-badge" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="3" ry="3"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <h2 class="manager-title">Login Pengelola</h2>
+        <p id="loginSubtitle" class="manager-note">Masukkan akun pengelola untuk mengubah tautan dan kartu kelas Taalum.id.</p>
+      </div>
+
+      <form id="loginForm" style="display: flex; flex-direction: column; gap: 12px;">
+        <div id="adminEmailGroup" class="field-group is-hidden">
+          <label class="field-label" for="adminEmailInput">Email Pengelola</label>
+          <input
+            id="adminEmailInput"
+            class="field-input"
+            type="email"
+            autocomplete="email"
+            placeholder="admin@taalum.id"
+          />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="adminPasswordInput">Kata Sandi</label>
+          <input
+            id="adminPasswordInput"
+            class="field-input"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Masukkan kata sandi..."
+            required
+          />
+        </div>
+        <p id="loginErrorMsg" class="login-error is-hidden">Email atau kata sandi tidak sesuai. Silakan coba lagi.</p>
+        <button type="submit" id="loginSubmitBtn" class="btn-export" style="width: 100%;">
+          <span>Masuk ke Halaman Kelola</span>
+        </button>
+        <button type="button" id="backToPublicFromLogin" class="btn-outline" style="width: 100%;">
+          <span>Kembali ke Halaman Utama</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- =======================================================
+         TAMPILAN KELOLA (MANAGER PAGE)
+         ======================================================= -->
+    <section id="managerView" class="manager-panel is-hidden" aria-label="Halaman Kelola Taalum.id">
+      <div class="manager-banner">
+        <div class="manager-banner-head">
+          <div>
+            <h2 class="manager-title">Kelola Halaman Taalum.id</h2>
+            <p class="manager-note">
+              Edit profil, tautan, atau kartu kelas lalu klik <strong>Simpan &amp; Tayangkan</strong> agar langsung berubah di halaman utama.
+            </p>
+          </div>
+          <span id="cloudStatusPill" class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="cloudStatusText">Menghubungkan...</span>
+          </span>
+        </div>
+
+        <div class="route-hint-box">
+          Alamat rahasia pengelola: <code id="managerRouteDisplay">#/kelola</code> — pengunjung biasa hanya melihat halaman utama tanpa tombol edit.
+        </div>
+
+        <div class="manager-actions">
+          <button type="button" id="saveCloudBtn" class="btn-export">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+              <polyline points="17 21 17 13 7 13 7 21"></polyline>
+              <polyline points="7 3 7 8 15 8"></polyline>
+            </svg>
+            <span id="saveCloudBtnLabel">Simpan &amp; Tayangkan</span>
+          </button>
+          <button type="button" id="previewFromManagerBtn" class="btn-outline">
+            <span>Lihat Halaman Utama</span>
+          </button>
+          <button type="button" id="downloadHtmlBtn" class="btn-outline">
+            <span>Unduh Cadangan HTML</span>
+          </button>
+          <button type="button" id="resetDataBtn" class="btn-outline">
+            <span>Reset Awal</span>
+          </button>
+          <button type="button" id="logoutAdminBtn" class="btn-outline btn-danger-outline">
+            <span>Keluar</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Pilihan Editor -->
+      <div class="manager-tabs" role="tablist" aria-label="Kategori konten">
+        <button type="button" class="tab-btn is-active" data-tab="profil" role="tab" aria-selected="true">Profil &amp; Sandi</button>
+        <button type="button" class="tab-btn" data-tab="tautan" role="tab" aria-selected="false">Tautan</button>
+        <button type="button" class="tab-btn" data-tab="kelas" role="tab" aria-selected="false">Kartu Kelas</button>
+      </div>
+
+      <!-- Konten Tab Manager (dirender dinamis) -->
+      <div id="managerTabContent" style="display: flex; flex-direction: column; gap: 14px;"></div>
+    </section>
+  </main>
+
+  <!-- Kotak pesan informatif (pengganti alert) -->
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite">
+    <span id="toastTitle" class="toast-title">Informasi</span>
+    <span id="toastMessage">Pesan notifikasi.</span>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithCustomToken,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      onSnapshot
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+    /* =========================================================
+       MODUL 1: KONFIGURASI & DATA BAWAAN
+       ========================================================= */
+
+    /* Simpan salinan HTML bersih sebelum dirender untuk cadangan Unduh HTML */
+    const INITIAL_HTML_SNAPSHOT = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+    /*
+      KONFIGURASI FIREBASE UNTUK HOSTING GRATIS (GitHub Pages / Firebase Hosting / Cloudflare)
+      Sudah terhubung ke proyek Firebase: taalumid
+    */
+    const EXTERNAL_CLOUD_CONFIG = {
+      apiKey: 'AIzaSyCOiCTb84K9kp5yuGOoNAf4llMbNDRw1-A',
+      authDomain: 'taalumid.firebaseapp.com',
+      projectId: 'taalumid',
+      storageBucket: 'taalumid.firebasestorage.app',
+      messagingSenderId: '173331663726',
+      appId: '1:173331663726:web:7bc52acb87e812776d0f7f'
+    };
+
+    /* __TAALUM_DATA_START__ */
+    const DEFAULT_DATA = {
+      adminPasswordHash: '',
+      brand: {
+        name: 'Taalum.id',
+        tagline: 'Belajar Arab, titik demi titik.',
+        arabic: 'تعلُّم',
+        description: 'Les bahasa Arab yang bertahap, ramah pemula, dan teliti pada kaidah.',
+        footerHandle: '@taalum.id',
+        whatsappNumber: '',
+        classesTitle: 'Mulai dari sini',
+        classesSubtitle: 'Pilih program yang paling pas dengan tahap belajarmu.'
+      },
+      cta: {
+        label: 'Daftar via WhatsApp',
+        url: '[LINK WHATSAPP]'
+      },
+      links: [
+        { id: 'lnk-1', label: 'Jadwal dan Kelas', url: '[LINK JADWAL DAN KELAS]', icon: 'calendar', enabled: true },
+        { id: 'lnk-2', label: 'Biaya', url: '[LINK BIAYA]', icon: 'card', enabled: true },
+        { id: 'lnk-3', label: 'Materi Gratis', url: '[LINK MATERI GRATIS]', icon: 'book', enabled: true },
+        { id: 'lnk-4', label: 'Testimoni', url: '[LINK TESTIMONI]', icon: 'chat', enabled: true },
+        { id: 'lnk-5', label: 'Instagram @taalum.id', url: '[LINK INSTAGRAM]', icon: 'instagram', enabled: true }
+      ],
+      classes: [
+        {
+          id: 'cls-1',
+          badge: 'Tingkat Dasar',
+          name: '[EDIT] Kelas Pemula',
+          description: '[EDIT] Belajar membaca, menyusun kalimat dasar, dan kosakata harian secara bertahap dari nol.',
+          buttonText: 'Tanya kelas ini',
+          url: '[LINK WHATSAPP KELAS PEMULA]',
+          enabled: true
+        },
+        {
+          id: 'cls-2',
+          badge: 'Praktik Bicara',
+          name: '[EDIT] Kelas Percakapan',
+          description: '[EDIT] Latihan dialog sehari-hari dengan bimbingan terarah agar makin percaya diri berbicara bahasa Arab.',
+          buttonText: 'Tanya kelas ini',
+          url: '[LINK WHATSAPP KELAS PERCAKAPAN]',
+          enabled: true
+        },
+        {
+          id: 'cls-3',
+          badge: 'Kaidah Bahasa',
+          name: '[EDIT] Kelas Nahwu-Sharaf',
+          description: '[EDIT] Memahami struktur kalimat dan perubahan kata secara runtut untuk bekal membaca teks Arab.',
+          buttonText: 'Tanya kelas ini',
+          url: '[LINK WHATSAPP KELAS NAHWU-SHARAF]',
+          enabled: true
+        }
+      ]
+    };
+    /* __TAALUM_DATA_END__ */
+
+    /* Sandi khusus mode pratinjau lokal (tidak dipakai jika EXTERNAL_CLOUD_CONFIG aktif) */
+    const PREVIEW_ADMIN_PASSWORD = 'taalum2026';
+
+    /* =========================================================
+       MODUL 2: STATE APLIKASI, IKON, & REFERENSI DOM
+       ========================================================= */
+    const isExternalFirebaseAuth = Boolean(
+      typeof __firebase_config === 'undefined' &&
+      EXTERNAL_CLOUD_CONFIG &&
+      EXTERNAL_CLOUD_CONFIG.apiKey
+    );
+
+    let siteData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    let isAdminLoggedIn = false;
+    let activeTab = 'profil';
+    let hasUnsavedChanges = false;
+    let resetConfirmArmed = false;
+
+    /* State Firebase */
+    let auth = null;
+    let db = null;
+    let currentUser = null;
+    let configDocRef = null;
+    let isCloudReady = false;
+
+    /* Pustaka Ikon SVG Sederhana (tanpa emoji) */
+    const ICONS = {
+      calendar: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3" ry="3"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>',
+      card: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>',
+      book: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>',
+      chat: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>',
+      instagram: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>',
+      link: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>',
+      video: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>',
+      doc: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>'
+    };
+
+    const ICON_LABELS = [
+      { value: 'calendar', label: 'Kalender (Jadwal)' },
+      { value: 'card', label: 'Kartu (Biaya)' },
+      { value: 'book', label: 'Buku (Materi)' },
+      { value: 'chat', label: 'Pesan (Testimoni / WA)' },
+      { value: 'instagram', label: 'Instagram' },
+      { value: 'video', label: 'Video / Reels' },
+      { value: 'doc', label: 'Dokumen / Formulir' },
+      { value: 'link', label: 'Tautan Umum' }
+    ];
+
+    /* Referensi DOM */
+    const rootEl = document.documentElement;
+    const pageShell = document.getElementById('pageShell');
+    const themeToggleBtn = document.getElementById('themeToggle');
+    const themeLabelEl = document.getElementById('themeLabel');
+    const publicView = document.getElementById('publicView');
+    const loginView = document.getElementById('loginView');
+    const loginSubtitle = document.getElementById('loginSubtitle');
+    const adminEmailGroup = document.getElementById('adminEmailGroup');
+    const adminEmailInput = document.getElementById('adminEmailInput');
+    const managerView = document.getElementById('managerView');
+    const loginForm = document.getElementById('loginForm');
+    const adminPasswordInput = document.getElementById('adminPasswordInput');
+    const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+    const loginErrorMsg = document.getElementById('loginErrorMsg');
+    const backToPublicFromLogin = document.getElementById('backToPublicFromLogin');
+    const managerTabContent = document.getElementById('managerTabContent');
+    const cloudStatusPill = document.getElementById('cloudStatusPill');
+    const cloudStatusText = document.getElementById('cloudStatusText');
+    const saveCloudBtn = document.getElementById('saveCloudBtn');
+    const saveCloudBtnLabel = document.getElementById('saveCloudBtnLabel');
+    const downloadHtmlBtn = document.getElementById('downloadHtmlBtn');
+    const previewFromManagerBtn = document.getElementById('previewFromManagerBtn');
+    const resetDataBtn = document.getElementById('resetDataBtn');
+    const logoutAdminBtn = document.getElementById('logoutAdminBtn');
+    const publicFooterHandle = document.getElementById('publicFooterHandle');
+    const toastBanner = document.getElementById('toastBanner');
+    const toastTitle = document.getElementById('toastTitle');
+    const toastMessage = document.getElementById('toastMessage');
+
+    /* =========================================================
+       MODUL 3: UTILITAS (SANITASI, URL, WHATSAPP, & TOAST)
+       ========================================================= */
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /* Pastikan URL selalu memiliki skema aman agar tidak menjadi 404 internal */
+    function normalizeUrl(rawUrl) {
+      const trimmed = String(rawUrl || '').trim();
+      if (!trimmed || trimmed.startsWith('[LINK')) return trimmed;
+      if (/^(https?:\/\/|mailto:|tel:)/i.test(trimmed)) return trimmed;
+      return 'https://' + trimmed;
+    }
+
+    /* Ubah nomor lokal Indonesia (08xx) menjadi format internasional (628xx) */
+    function normalizeWhatsappNumber(rawPhone) {
+      const digits = String(rawPhone || '').replace(/\D/g, '');
+      if (!digits) return '';
+      if (digits.startsWith('0')) return '62' + digits.slice(1);
+      return digits;
+    }
+
+    function buildWhatsappUrl(rawPhone, messageText) {
+      const phone = normalizeWhatsappNumber(rawPhone);
+      if (!phone) return '';
+      const encoded = encodeURIComponent(messageText || '');
+      return 'https://wa.me/' + phone + (encoded ? '?text=' + encoded : '');
+    }
+
+    async function hashPassword(plainText) {
+      const text = String(plainText || '');
+      if (window.crypto && window.crypto.subtle) {
+        const encoded = new TextEncoder().encode('taalum-salt:' + text);
+        const hashBuffer = await window.crypto.subtle.digest('SHA-256', encoded);
+        return Array.from(new Uint8Array(hashBuffer))
+          .map((b) => b.toString(16).padStart(2, '0'))
+          .join('');
+      }
+      let hash = 0;
+      for (let i = 0; i < text.length; i++) {
+        hash = (hash << 5) - hash + text.charCodeAt(i);
+        hash |= 0;
+      }
+      return 'fb-' + String(hash);
+    }
+
+    let toastTimer = null;
+    function showToast(title, message) {
+      if (!toastBanner || !toastMessage || !toastTitle) return;
+      toastTitle.textContent = title;
+      toastMessage.textContent = message;
+      toastBanner.classList.add('is-visible');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastBanner.classList.remove('is-visible');
+      }, 3600);
+    }
+
+    function updateCloudStatusUI() {
+      if (!cloudStatusPill || !cloudStatusText) return;
+      cloudStatusPill.classList.remove('status-pill--online', 'status-pill--pending');
+      if (!isCloudReady) {
+        cloudStatusText.textContent = 'Mode Lokal';
+      } else if (hasUnsavedChanges) {
+        cloudStatusPill.classList.add('status-pill--pending');
+        cloudStatusText.textContent = 'Ada perubahan belum disimpan';
+      } else {
+        cloudStatusPill.classList.add('status-pill--online');
+        cloudStatusText.textContent = isExternalFirebaseAuth
+          ? 'Firebase Auth Aktif'
+          : 'Tersinkronisasi Online';
+      }
+    }
+
+    function markUnsaved() {
+      hasUnsavedChanges = true;
+      updateCloudStatusUI();
+    }
+
+    /* Pengaman agar tidak tidak sengaja refresh saat masih ada editan belum disimpan */
+    window.addEventListener('beforeunload', (event) => {
+      if (hasUnsavedChanges) {
+        event.preventDefault();
+        event.returnValue = '';
+      }
+    });
+
+    /* =========================================================
+       MODUL 4: LAYANAN CLOUD & FIREBASE AUTH
+       ========================================================= */
+    function setupLoginFormMode() {
+      if (isExternalFirebaseAuth) {
+        adminEmailGroup.classList.remove('is-hidden');
+        adminEmailInput.required = true;
+        loginSubtitle.textContent = 'Masuk menggunakan akun Email & Kata Sandi pengelola (Firebase Auth).';
+      } else {
+        adminEmailGroup.classList.add('is-hidden');
+        adminEmailInput.required = false;
+        loginSubtitle.textContent = 'Masukkan sandi pengelola untuk mengubah tautan dan kartu kelas Taalum.id.';
+      }
+    }
+
+    function attachFirestoreListener() {
+      if (!configDocRef) return;
+      onSnapshot(
+        configDocRef,
+        (snapshot) => {
+          if (snapshot.exists()) {
+            const incoming = snapshot.data();
+            siteData = {
+              adminPasswordHash: incoming.adminPasswordHash || '',
+              brand: Object.assign({}, DEFAULT_DATA.brand, incoming.brand || {}),
+              cta: Object.assign({}, DEFAULT_DATA.cta, incoming.cta || {}),
+              links: Array.isArray(incoming.links)
+                ? incoming.links.map((l) => Object.assign({ enabled: true }, l))
+                : DEFAULT_DATA.links,
+              classes: Array.isArray(incoming.classes)
+                ? incoming.classes.map((c) => Object.assign({ enabled: true }, c))
+                : DEFAULT_DATA.classes
+            };
+            renderPublicView();
+            if (isAdminLoggedIn && !hasUnsavedChanges) {
+              renderManagerTab();
+            }
+          }
+        },
+        (error) => {
+          console.error('Gagal menyinkronkan data:', error);
+          isCloudReady = false;
+          updateCloudStatusUI();
+        }
+      );
+    }
+
+    async function initCloudSync() {
+      setupLoginFormMode();
+      try {
+        const rawConfig =
+          typeof __firebase_config !== 'undefined'
+            ? JSON.parse(__firebase_config)
+            : EXTERNAL_CLOUD_CONFIG;
+
+        if (!rawConfig || !rawConfig.apiKey) {
+          isCloudReady = false;
+          updateCloudStatusUI();
+          return;
+        }
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'taalum-id';
+        const app = initializeApp(rawConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+        configDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'taalum_config', 'main');
+
+        if (isExternalFirebaseAuth) {
+          /* Mode Hosting Sendiri: pantau sesi login admin Firebase Auth (Email & Password) */
+          onAuthStateChanged(auth, (user) => {
+            currentUser = user;
+            isAdminLoggedIn = Boolean(user && !user.isAnonymous);
+            syncViewWithRoute();
+            updateCloudStatusUI();
+          });
+          isCloudReady = true;
+          updateCloudStatusUI();
+          attachFirestoreListener();
+          return;
+        }
+
+        /* Mode Pratinjau: autentikasi wajib selesai sebelum akses Firestore */
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        if (!currentUser) return;
+        isCloudReady = true;
+        updateCloudStatusUI();
+        attachFirestoreListener();
+      } catch (err) {
+        console.error('Kendala koneksi cloud:', err);
+        isCloudReady = false;
+        updateCloudStatusUI();
+      }
+    }
+
+    async function saveToCloud() {
+      if (!isCloudReady || !configDocRef) {
+        showToast(
+          'Penyimpanan online belum aktif',
+          'Isi EXTERNAL_CLOUD_CONFIG dengan proyek Firebase Anda, atau gunakan Unduh Cadangan HTML.'
+        );
+        return;
+      }
+
+      if (!currentUser || (isExternalFirebaseAuth && currentUser.isAnonymous)) {
+        showToast('Sesi pengelola diperlukan', 'Silakan login dengan akun Email & Sandi pengelola terlebih dahulu.');
+        return;
+      }
+
+      /* Rapikan semua URL sebelum disimpan */
+      siteData.cta.url = normalizeUrl(siteData.cta.url);
+      siteData.links = siteData.links.map((item) =>
+        Object.assign({}, item, { url: normalizeUrl(item.url) })
+      );
+      siteData.classes = siteData.classes.map((cls) =>
+        Object.assign({}, cls, { url: normalizeUrl(cls.url) })
+      );
+
+      saveCloudBtn.disabled = true;
+      saveCloudBtnLabel.textContent = 'Menyimpan...';
+
+      try {
+        await setDoc(configDocRef, {
+          adminPasswordHash: siteData.adminPasswordHash || '',
+          brand: siteData.brand,
+          cta: siteData.cta,
+          links: siteData.links,
+          classes: siteData.classes,
+          updatedAt: Date.now()
+        });
+        hasUnsavedChanges = false;
+        updateCloudStatusUI();
+        renderPublicView();
+        renderManagerTab();
+        showToast(
+          'Berhasil ditayangkan',
+          'Semua perubahan sudah langsung aktif di halaman utama Taalum.id.'
+        );
+      } catch (err) {
+        console.error('Gagal menyimpan:', err);
+        showToast('Gagal menyimpan', 'Pastikan Anda sudah login sebagai pengelola dan aturan Firestore sesuai.');
+      } finally {
+        saveCloudBtn.disabled = false;
+        saveCloudBtnLabel.textContent = 'Simpan & Tayangkan';
+      }
+    }
+
+    /* =========================================================
+       MODUL 5: TEMA TERANG / GELAP
+       ========================================================= */
+    const darkMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function getActiveTheme() {
+      const explicit = rootEl.getAttribute('data-theme');
+      if (explicit === 'dark' || explicit === 'light') return explicit;
+      return darkMediaQuery.matches ? 'dark' : 'light';
+    }
+
+    function updateThemeButton() {
+      const current = getActiveTheme();
+      themeLabelEl.textContent = current === 'dark' ? 'Terang' : 'Gelap';
+      themeToggleBtn.setAttribute(
+        'aria-label',
+        current === 'dark' ? 'Beralih ke mode terang' : 'Beralih ke mode gelap'
+      );
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      const next = getActiveTheme() === 'dark' ? 'light' : 'dark';
+      rootEl.setAttribute('data-theme', next);
+      updateThemeButton();
+    });
+
+    if (typeof darkMediaQuery.addEventListener === 'function') {
+      darkMediaQuery.addEventListener('change', updateThemeButton);
+    }
+    updateThemeButton();
+
+    /* =========================================================
+       MODUL 6: RENDER HALAMAN PENGUNJUNG (PUBLIC VIEW)
+       ========================================================= */
+    function renderPublicView() {
+      document.title = siteData.brand.name + ' — ' + siteData.brand.tagline;
+      document.getElementById('publicBrandName').textContent = siteData.brand.name;
+      document.getElementById('publicTagline').textContent = siteData.brand.tagline;
+      document.getElementById('publicArabic').textContent = siteData.brand.arabic;
+      document.getElementById('publicDesc').textContent = siteData.brand.description;
+      document.getElementById('mulaiDariSiniHeading').textContent = siteData.brand.classesTitle;
+      document.getElementById('publicClassesSubtitle').textContent = siteData.brand.classesSubtitle;
+      document.getElementById('publicFooterHandle').textContent = siteData.brand.footerHandle;
+      document.getElementById('publicFooterTagline').textContent = siteData.brand.tagline;
+
+      const navEl = document.getElementById('publicLinksNav');
+      let linksHtml = '';
+
+      if (siteData.cta && siteData.cta.label) {
+        const safeCtaUrl = normalizeUrl(siteData.cta.url);
+        linksHtml +=
+          '<a href="' + escapeHtml(safeCtaUrl) + '" class="btn-primary" target="_blank" rel="noopener noreferrer" data-placeholder-name="' + escapeHtml(siteData.cta.label) + '">' +
+            '<span class="btn-primary-content">' +
+              '<span class="btn-primary-badge" aria-hidden="true">' +
+                '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>' +
+              '</span>' +
+              '<span>' + escapeHtml(siteData.cta.label) + '</span>' +
+            '</span>' +
+            '<svg class="chevron-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: #FFFFFF;"><polyline points="9 18 15 12 9 6"></polyline></svg>' +
+          '</a>';
+      }
+
+      siteData.links
+        .filter((item) => item.enabled !== false)
+        .forEach((item) => {
+          const iconSvg = ICONS[item.icon] || ICONS.link;
+          const safeUrl = normalizeUrl(item.url);
+          linksHtml +=
+            '<a href="' + escapeHtml(safeUrl) + '" class="btn-link" target="_blank" rel="noopener noreferrer" data-placeholder-name="' + escapeHtml(item.label) + '">' +
+              '<span class="btn-link-left">' +
+                '<span class="link-icon-box" aria-hidden="true">' + iconSvg + '</span>' +
+                '<span>' + escapeHtml(item.label) + '</span>' +
+              '</span>' +
+              '<svg class="chevron-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>' +
+            '</a>';
+        });
+      navEl.innerHTML = linksHtml;
+
+      const visibleClasses = siteData.classes.filter((cls) => cls.enabled !== false);
+      const classesSection = document.getElementById('publicClassesSection');
+      const gridEl = document.getElementById('publicClassesGrid');
+      if (!visibleClasses.length) {
+        classesSection.classList.add('is-hidden');
+      } else {
+        classesSection.classList.remove('is-hidden');
+        let classesHtml = '';
+        visibleClasses.forEach((cls) => {
+          const safeClassUrl = normalizeUrl(cls.url);
+          classesHtml +=
+            '<article class="class-card">' +
+              '<div class="class-card-top">' +
+                '<div>' +
+                  (cls.badge
+                    ? '<span class="class-label"><span class="class-label-dot" aria-hidden="true"></span>' + escapeHtml(cls.badge) + '</span>'
+                    : '') +
+                  '<h3 class="class-name">' + escapeHtml(cls.name) + '</h3>' +
+                  '<p class="class-desc">' + escapeHtml(cls.description) + '</p>' +
+                '</div>' +
+              '</div>' +
+              '<a href="' + escapeHtml(safeClassUrl) + '" class="btn-secondary" target="_blank" rel="noopener noreferrer" data-placeholder-name="' + escapeHtml(cls.name) + '">' +
+                '<span>' + escapeHtml(cls.buttonText || 'Tanya kelas ini') + '</span>' +
+                '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>' +
+              '</a>' +
+            '</article>';
+        });
+        gridEl.innerHTML = classesHtml;
+      }
+
+      /* Cegah tautan placeholder membuka halaman kosong dan tampilkan info */
+      publicView.querySelectorAll('a[href^="[LINK"]').forEach((anchor) => {
+        anchor.addEventListener('click', (event) => {
+          event.preventDefault();
+          const label = anchor.getAttribute('data-placeholder-name') || 'Tautan ini';
+          showToast(
+            'Tautan belum diisi',
+            label + ' masih memakai placeholder. Masuk ke #/kelola untuk mengisi URL aslinya.'
+          );
+        });
+      });
+    }
+
+    /* =========================================================
+       MODUL 7: RENDER HALAMAN KELOLA (MANAGER PAGE)
+       ========================================================= */
+    function renderManagerTab() {
+      if (activeTab === 'profil') {
+        const securityCardHtml = isExternalFirebaseAuth
+          ? '<div class="editor-card">' +
+              '<div class="editor-card-head"><h3 class="editor-card-title">Akun Pengelola (Firebase Auth)</h3></div>' +
+              '<p class="manager-note" style="margin: 0;">Anda masuk sebagai <strong>' + escapeHtml(currentUser && currentUser.email ? currentUser.email : 'Admin') + '</strong>. Pengelolaan akun dan penggantian sandi dilakukan langsung melalui Firebase Console &rarr; Authentication.</p>' +
+            '</div>'
+          : '<div class="editor-card">' +
+              '<div class="editor-card-head"><h3 class="editor-card-title">Keamanan Sandi (Mode Pratinjau)</h3></div>' +
+              '<p class="manager-note" style="margin: 0;">Ganti sandi bawaan (<strong>taalum2026</strong>) untuk pratinjau ini. Saat ditayangkan di hosting sendiri dengan Firebase Auth, login otomatis memakai Email &amp; Password.</p>' +
+              '<div class="field-grid field-grid--2col">' +
+                '<div class="field-group">' +
+                  '<label class="field-label" for="inpNewPass">Sandi Baru</label>' +
+                  '<input id="inpNewPass" class="field-input" type="password" placeholder="Minimal 6 karakter" />' +
+                '</div>' +
+                '<div class="field-group">' +
+                  '<label class="field-label" for="inpConfirmPass">Ulangi Sandi Baru</label>' +
+                  '<input id="inpConfirmPass" class="field-input" type="password" placeholder="Ketik ulang sandi" />' +
+                '</div>' +
+              '</div>' +
+              '<div>' +
+                '<button type="button" id="applyNewPassBtn" class="btn-outline">Perbarui Sandi</button>' +
+              '</div>' +
+            '</div>';
+
+        managerTabContent.innerHTML =
+          '<div class="editor-card">' +
+            '<div class="editor-card-head"><h3 class="editor-card-title">Identitas Brand</h3></div>' +
+            '<div class="field-grid field-grid--2col">' +
+              '<div class="field-group">' +
+                '<label class="field-label" for="inpBrandName">Nama Brand</label>' +
+                '<input id="inpBrandName" class="field-input" type="text" value="' + escapeHtml(siteData.brand.name) + '" />' +
+              '</div>' +
+              '<div class="field-group">' +
+                '<label class="field-label" for="inpArabic">Tulisan Arab</label>' +
+                '<input id="inpArabic" class="field-input" type="text" dir="rtl" value="' + escapeHtml(siteData.brand.arabic) + '" />' +
+              '</div>' +
+            '</div>' +
+            '<div class="field-group">' +
+              '<label class="field-label" for="inpTagline">Tagline</label>' +
+              '<input id="inpTagline" class="field-input" type="text" value="' + escapeHtml(siteData.brand.tagline) + '" />' +
+            '</div>' +
+            '<div class="field-group">' +
+              '<label class="field-label" for="inpDesc">Deskripsi Singkat</label>' +
+              '<textarea id="inpDesc" class="field-textarea">' + escapeHtml(siteData.brand.description) + '</textarea>' +
+            '</div>' +
+            '<div class="field-grid field-grid--2col">' +
+              '<div class="field-group">' +
+                '<label class="field-label" for="inpFooterHandle">Handle di Footer</label>' +
+                '<input id="inpFooterHandle" class="field-input" type="text" value="' + escapeHtml(siteData.brand.footerHandle) + '" />' +
+              '</div>' +
+              '<div class="field-group">' +
+                '<label class="field-label" for="inpWaNumber">Nomor WhatsApp Admin</label>' +
+                '<input id="inpWaNumber" class="field-input" type="tel" placeholder="081234567890" value="' + escapeHtml(siteData.brand.whatsappNumber || '') + '" />' +
+                '<p class="field-hint">Isi sekali di sini agar bisa membuat tautan WA otomatis untuk tombol utama &amp; kartu kelas.</p>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="editor-card">' +
+            '<div class="editor-card-head"><h3 class="editor-card-title">Tombol Utama (Biru)</h3></div>' +
+            '<div class="field-group">' +
+              '<label class="field-label" for="inpCtaLabel">Teks Tombol</label>' +
+              '<input id="inpCtaLabel" class="field-input" type="text" value="' + escapeHtml(siteData.cta.label) + '" />' +
+            '</div>' +
+            '<div class="field-group">' +
+              '<label class="field-label" for="inpCtaUrl">URL WhatsApp / Tujuan</label>' +
+              '<input id="inpCtaUrl" class="field-input" type="text" placeholder="https://wa.me/628..." value="' + escapeHtml(siteData.cta.url) + '" />' +
+              '<div class="wa-helper-row">' +
+                '<button type="button" id="genCtaWaBtn" class="btn-mini">Isi otomatis dari Nomor WA Admin</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          securityCardHtml;
+
+        const bindBrandInput = (id, setter) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener('input', (e) => {
+            setter(e.target.value);
+            markUnsaved();
+            renderPublicView();
+          });
+        };
+
+        bindBrandInput('inpBrandName', (v) => { siteData.brand.name = v; });
+        bindBrandInput('inpArabic', (v) => { siteData.brand.arabic = v; });
+        bindBrandInput('inpTagline', (v) => { siteData.brand.tagline = v; });
+        bindBrandInput('inpDesc', (v) => { siteData.brand.description = v; });
+        bindBrandInput('inpFooterHandle', (v) => { siteData.brand.footerHandle = v; });
+        bindBrandInput('inpWaNumber', (v) => { siteData.brand.whatsappNumber = v; });
+        bindBrandInput('inpCtaLabel', (v) => { siteData.cta.label = v; });
+        bindBrandInput('inpCtaUrl', (v) => { siteData.cta.url = v; });
+
+        document.getElementById('genCtaWaBtn').addEventListener('click', () => {
+          const waUrl = buildWhatsappUrl(
+            siteData.brand.whatsappNumber,
+            'Assalamualaikum admin ' + siteData.brand.name + ', saya ingin bertanya dan mendaftar kelas bahasa Arab.'
+          );
+          if (!waUrl) {
+            showToast('Nomor WA belum diisi', 'Isi kolom "Nomor WhatsApp Admin" terlebih dahulu di atas.');
+            return;
+          }
+          siteData.cta.url = waUrl;
+          document.getElementById('inpCtaUrl').value = waUrl;
+          markUnsaved();
+          renderPublicView();
+          showToast('Tautan WA dibuat', 'Tautan tombol utama sudah diisi otomatis dengan pesan sapaan.');
+        });
+
+        const applyPassBtn = document.getElementById('applyNewPassBtn');
+        if (applyPassBtn) {
+          applyPassBtn.addEventListener('click', async () => {
+            const p1 = document.getElementById('inpNewPass').value.trim();
+            const p2 = document.getElementById('inpConfirmPass').value.trim();
+            if (p1.length < 6) {
+              showToast('Sandi terlalu pendek', 'Gunakan minimal 6 karakter untuk sandi baru.');
+              return;
+            }
+            if (p1 !== p2) {
+              showToast('Sandi tidak cocok', 'Pastikan kedua kolom sandi baru sama persis.');
+              return;
+            }
+            siteData.adminPasswordHash = await hashPassword(p1);
+            document.getElementById('inpNewPass').value = '';
+            document.getElementById('inpConfirmPass').value = '';
+            markUnsaved();
+            showToast('Sandi siap diperbarui', 'Klik "Simpan & Tayangkan" agar sandi baru tersimpan permanen.');
+          });
+        }
+        return;
+      }
+
+      if (activeTab === 'tautan') {
+        let html = '';
+        siteData.links.forEach((item, idx) => {
+          const isEnabled = item.enabled !== false;
+          let iconOpts = '';
+          ICON_LABELS.forEach((opt) => {
+            iconOpts += '<option value="' + opt.value + '"' + (item.icon === opt.value ? ' selected' : '') + '>' + opt.label + '</option>';
+          });
+
+          html +=
+            '<div class="editor-card' + (isEnabled ? '' : ' is-muted') + '" data-link-index="' + idx + '">' +
+              '<div class="editor-card-head">' +
+                '<h3 class="editor-card-title">Tautan #' + (idx + 1) + (isEnabled ? '' : ' (Disembunyikan)') + '</h3>' +
+                '<div class="item-controls">' +
+                  '<label class="switch-label" title="Tampilkan atau sembunyikan sementara">' +
+                    '<input type="checkbox" data-link-toggle="' + idx + '"' + (isEnabled ? ' checked' : '') + ' />' +
+                    '<span>Tampil</span>' +
+                  '</label>' +
+                  '<button type="button" class="icon-action-btn" data-action="move-link-up" data-idx="' + idx + '" aria-label="Geser ke atas"' + (idx === 0 ? ' disabled' : '') + '><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="18 15 12 9 6 15"></polyline></svg></button>' +
+                  '<button type="button" class="icon-action-btn" data-action="move-link-down" data-idx="' + idx + '" aria-label="Geser ke bawah"' + (idx === siteData.links.length - 1 ? ' disabled' : '') + '><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg></button>' +
+                  '<button type="button" class="icon-action-btn icon-action-btn--delete" data-action="delete-link" data-idx="' + idx + '" aria-label="Hapus tautan"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6M14 11v6"></path></svg></button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="field-grid field-grid--2col">' +
+                '<div class="field-group">' +
+                  '<label class="field-label">Judul Tombol</label>' +
+                  '<input class="field-input" type="text" data-link-field="label" data-idx="' + idx + '" value="' + escapeHtml(item.label) + '" />' +
+                '</div>' +
+                '<div class="field-group">' +
+                  '<label class="field-label">Ikon</label>' +
+                  '<select class="field-select" data-link-field="icon" data-idx="' + idx + '">' + iconOpts + '</select>' +
+                '</div>' +
+              '</div>' +
+              '<div class="field-group">' +
+                '<label class="field-label">URL Tujuan</label>' +
+                '<input class="field-input" type="text" placeholder="https://..." data-link-field="url" data-idx="' + idx + '" value="' + escapeHtml(item.url) + '" />' +
+              '</div>' +
+            '</div>';
+        });
+
+        html +=
+          '<button type="button" id="addLinkBtn" class="btn-add-item">' +
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>' +
+            '<span>Tambah Tautan Baru</span>' +
+          '</button>';
+
+        managerTabContent.innerHTML = html;
+
+        managerTabContent.querySelectorAll('[data-link-toggle]').forEach((chk) => {
+          chk.addEventListener('change', (e) => {
+            const i = Number(e.target.getAttribute('data-link-toggle'));
+            siteData.links[i].enabled = e.target.checked;
+            markUnsaved();
+            renderPublicView();
+            renderManagerTab();
+          });
+        });
+
+        managerTabContent.querySelectorAll('[data-link-field]').forEach((el) => {
+          el.addEventListener('input', (e) => {
+            const i = Number(e.target.getAttribute('data-idx'));
+            const field = e.target.getAttribute('data-link-field');
+            siteData.links[i][field] = e.target.value;
+            markUnsaved();
+            renderPublicView();
+          });
+        });
+
+        managerTabContent.querySelectorAll('[data-action]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const i = Number(btn.getAttribute('data-idx'));
+            const act = btn.getAttribute('data-action');
+            if (act === 'move-link-up' && i > 0) {
+              const tmp = siteData.links[i - 1];
+              siteData.links[i - 1] = siteData.links[i];
+              siteData.links[i] = tmp;
+            } else if (act === 'move-link-down' && i < siteData.links.length - 1) {
+              const tmp = siteData.links[i + 1];
+              siteData.links[i + 1] = siteData.links[i];
+              siteData.links[i] = tmp;
+            } else if (act === 'delete-link') {
+              siteData.links.splice(i, 1);
+              showToast('Tautan dihapus', 'Klik "Simpan & Tayangkan" untuk menerapkan.');
+            }
+            markUnsaved();
+            renderPublicView();
+            renderManagerTab();
+          });
+        });
+
+        document.getElementById('addLinkBtn').addEventListener('click', () => {
+          siteData.links.push({
+            id: 'lnk-' + Date.now(),
+            label: 'Tautan Baru',
+            url: 'https://',
+            icon: 'link',
+            enabled: true
+          });
+          markUnsaved();
+          renderPublicView();
+          renderManagerTab();
+          showToast('Tautan ditambahkan', 'Isi judul & URL, lalu klik "Simpan & Tayangkan".');
+        });
+        return;
+      }
+
+      if (activeTab === 'kelas') {
+        let html =
+          '<div class="editor-card">' +
+            '<div class="editor-card-head"><h3 class="editor-card-title">Judul Bagian Kelas</h3></div>' +
+            '<div class="field-grid field-grid--2col">' +
+              '<div class="field-group">' +
+                '<label class="field-label" for="inpClassesTitle">Judul Bagian</label>' +
+                '<input id="inpClassesTitle" class="field-input" type="text" value="' + escapeHtml(siteData.brand.classesTitle) + '" />' +
+              '</div>' +
+              '<div class="field-group">' +
+                '<label class="field-label" for="inpClassesSub">Subjudul</label>' +
+                '<input id="inpClassesSub" class="field-input" type="text" value="' + escapeHtml(siteData.brand.classesSubtitle) + '" />' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+
+        siteData.classes.forEach((cls, idx) => {
+          const isEnabled = cls.enabled !== false;
+          html +=
+            '<div class="editor-card' + (isEnabled ? '' : ' is-muted') + '">' +
+              '<div class="editor-card-head">' +
+                '<h3 class="editor-card-title">Kartu Kelas #' + (idx + 1) + (isEnabled ? '' : ' (Disembunyikan)') + '</h3>' +
+                '<div class="item-controls">' +
+                  '<label class="switch-label" title="Tampilkan atau sembunyikan sementara">' +
+                    '<input type="checkbox" data-cls-toggle="' + idx + '"' + (isEnabled ? ' checked' : '') + ' />' +
+                    '<span>Tampil</span>' +
+                  '</label>' +
+                  '<button type="button" class="icon-action-btn" data-action="move-cls-up" data-idx="' + idx + '" aria-label="Geser ke atas"' + (idx === 0 ? ' disabled' : '') + '><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="18 15 12 9 6 15"></polyline></svg></button>' +
+                  '<button type="button" class="icon-action-btn" data-action="move-cls-down" data-idx="' + idx + '" aria-label="Geser ke bawah"' + (idx === siteData.classes.length - 1 ? ' disabled' : '') + '><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg></button>' +
+                  '<button type="button" class="icon-action-btn icon-action-btn--delete" data-action="delete-cls" data-idx="' + idx + '" aria-label="Hapus kelas"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6M14 11v6"></path></svg></button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="field-grid field-grid--2col">' +
+                '<div class="field-group">' +
+                  '<label class="field-label">Label Tingkat</label>' +
+                  '<input class="field-input" type="text" data-cls-field="badge" data-idx="' + idx + '" value="' + escapeHtml(cls.badge) + '" />' +
+                '</div>' +
+                '<div class="field-group">' +
+                  '<label class="field-label">Nama Kelas</label>' +
+                  '<input class="field-input" type="text" data-cls-field="name" data-idx="' + idx + '" value="' + escapeHtml(cls.name) + '" />' +
+                '</div>' +
+              '</div>' +
+              '<div class="field-group">' +
+                '<label class="field-label">Deskripsi Singkat</label>' +
+                '<textarea class="field-textarea" data-cls-field="description" data-idx="' + idx + '">' + escapeHtml(cls.description) + '</textarea>' +
+              '</div>' +
+              '<div class="field-grid field-grid--2col">' +
+                '<div class="field-group">' +
+                  '<label class="field-label">Teks Tombol</label>' +
+                  '<input class="field-input" type="text" data-cls-field="buttonText" data-idx="' + idx + '" value="' + escapeHtml(cls.buttonText) + '" />' +
+                '</div>' +
+                '<div class="field-group">' +
+                  '<label class="field-label">URL WhatsApp / Tujuan</label>' +
+                  '<input class="field-input" type="text" placeholder="https://wa.me/628..." data-cls-field="url" data-idx="' + idx + '" value="' + escapeHtml(cls.url) + '" />' +
+                '</div>' +
+              '</div>' +
+              '<div class="wa-helper-row">' +
+                '<button type="button" class="btn-mini" data-gen-cls-wa="' + idx + '">Buat Link WA otomatis untuk kelas ini</button>' +
+              '</div>' +
+            '</div>';
+        });
+
+        html +=
+          '<button type="button" id="addClassBtn" class="btn-add-item">' +
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>' +
+            '<span>Tambah Kartu Kelas Baru</span>' +
+          '</button>';
+
+        managerTabContent.innerHTML = html;
+
+        document.getElementById('inpClassesTitle').addEventListener('input', (e) => {
+          siteData.brand.classesTitle = e.target.value;
+          markUnsaved();
+          renderPublicView();
+        });
+        document.getElementById('inpClassesSub').addEventListener('input', (e) => {
+          siteData.brand.classesSubtitle = e.target.value;
+          markUnsaved();
+          renderPublicView();
+        });
+
+        managerTabContent.querySelectorAll('[data-cls-toggle]').forEach((chk) => {
+          chk.addEventListener('change', (e) => {
+            const i = Number(e.target.getAttribute('data-cls-toggle'));
+            siteData.classes[i].enabled = e.target.checked;
+            markUnsaved();
+            renderPublicView();
+            renderManagerTab();
+          });
+        });
+
+        managerTabContent.querySelectorAll('[data-cls-field]').forEach((el) => {
+          el.addEventListener('input', (e) => {
+            const i = Number(e.target.getAttribute('data-idx'));
+            const field = e.target.getAttribute('data-cls-field');
+            siteData.classes[i][field] = e.target.value;
+            markUnsaved();
+            renderPublicView();
+          });
+        });
+
+        managerTabContent.querySelectorAll('[data-gen-cls-wa]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const i = Number(btn.getAttribute('data-gen-cls-wa'));
+            const cls = siteData.classes[i];
+            const cleanName = String(cls.name || 'kelas ini').replace(/^\[EDIT\]\s*/i, '').trim();
+            const waUrl = buildWhatsappUrl(
+              siteData.brand.whatsappNumber,
+              'Assalamualaikum admin ' + siteData.brand.name + ', saya ingin tanya informasi mengenai ' + cleanName + '.'
+            );
+            if (!waUrl) {
+              showToast('Nomor WA belum diisi', 'Isi "Nomor WhatsApp Admin" di tab Profil & Sandi terlebih dahulu.');
+              return;
+            }
+            cls.url = waUrl;
+            markUnsaved();
+            renderPublicView();
+            renderManagerTab();
+            showToast('Tautan WA dibuat', 'Tautan WhatsApp untuk ' + cleanName + ' siap digunakan.');
+          });
+        });
+
+        managerTabContent.querySelectorAll('[data-action]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const i = Number(btn.getAttribute('data-idx'));
+            const act = btn.getAttribute('data-action');
+            if (act === 'move-cls-up' && i > 0) {
+              const tmp = siteData.classes[i - 1];
+              siteData.classes[i - 1] = siteData.classes[i];
+              siteData.classes[i] = tmp;
+            } else if (act === 'move-cls-down' && i < siteData.classes.length - 1) {
+              const tmp = siteData.classes[i + 1];
+              siteData.classes[i + 1] = siteData.classes[i];
+              siteData.classes[i] = tmp;
+            } else if (act === 'delete-cls') {
+              siteData.classes.splice(i, 1);
+              showToast('Kartu kelas dihapus', 'Klik "Simpan & Tayangkan" untuk menerapkan.');
+            }
+            markUnsaved();
+            renderPublicView();
+            renderManagerTab();
+          });
+        });
+
+        document.getElementById('addClassBtn').addEventListener('click', () => {
+          siteData.classes.push({
+            id: 'cls-' + Date.now(),
+            badge: 'Program Baru',
+            name: 'Nama Kelas Baru',
+            description: 'Tulis satu kalimat penjelasan singkat mengenai kelas ini.',
+            buttonText: 'Tanya kelas ini',
+            url: 'https://wa.me/',
+            enabled: true
+          });
+          markUnsaved();
+          renderPublicView();
+          renderManagerTab();
+          showToast('Kartu kelas ditambahkan', 'Lengkapi detailnya lalu klik "Simpan & Tayangkan".');
+        });
+      }
+    }
+
+    /* =========================================================
+       MODUL 8: ROUTER (#/kelola), LOGIN, & AKSI PENGELOLA
+       ========================================================= */
+    function isManagerRoute() {
+      const hash = window.location.hash.toLowerCase();
+      const search = new URLSearchParams(window.location.search);
+      const path = window.location.pathname.toLowerCase();
+      return (
+        hash === '#/kelola' ||
+        hash === '#kelola' ||
+        search.has('kelola') ||
+        path.endsWith('/kelola')
+      );
+    }
+
+    function syncViewWithRoute() {
+      const onManagerRoute = isManagerRoute();
+      loginErrorMsg.classList.add('is-hidden');
+
+      if (!onManagerRoute) {
+        publicView.classList.remove('is-hidden');
+        loginView.classList.add('is-hidden');
+        managerView.classList.add('is-hidden');
+        pageShell.classList.remove('is-manager');
+        renderPublicView();
+        return;
+      }
+
+      publicView.classList.add('is-hidden');
+      if (isAdminLoggedIn) {
+        loginView.classList.add('is-hidden');
+        managerView.classList.remove('is-hidden');
+        pageShell.classList.add('is-manager');
+        updateCloudStatusUI();
+        renderManagerTab();
+      } else {
+        managerView.classList.add('is-hidden');
+        loginView.classList.remove('is-hidden');
+        pageShell.classList.remove('is-manager');
+        adminPasswordInput.value = '';
+        adminPasswordInput.focus();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function navigateToPublic() {
+      if (window.location.hash) {
+        window.location.hash = '';
+      }
+      if (window.location.search.includes('kelola')) {
+        try {
+          const cleanUrl = window.location.pathname;
+          window.history.replaceState(null, '', cleanUrl);
+        } catch (_) {}
+      }
+      syncViewWithRoute();
+    }
+
+    function navigateToManager() {
+      window.location.hash = '#/kelola';
+      syncViewWithRoute();
+    }
+
+    window.addEventListener('hashchange', syncViewWithRoute);
+
+    /* Pintasan rahasia untuk membuka #/kelola: klik/ketuk "@taalum.id" di footer 3x */
+    let footerTapCount = 0;
+    let footerTapTimer = null;
+    if (publicFooterHandle) {
+      publicFooterHandle.addEventListener('click', () => {
+        footerTapCount += 1;
+        if (footerTapTimer) clearTimeout(footerTapTimer);
+        if (footerTapCount >= 3) {
+          footerTapCount = 0;
+          navigateToManager();
+          return;
+        }
+        footerTapTimer = setTimeout(() => {
+          footerTapCount = 0;
+        }, 800);
+      });
+    }
+
+    /* Proses Login Pengelola (Otomatis Firebase Auth Email/Password saat di hosting eksternal) */
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginErrorMsg.classList.add('is-hidden');
+
+      if (isExternalFirebaseAuth) {
+        if (!auth) {
+          loginErrorMsg.textContent = 'Layanan autentikasi belum siap. Muat ulang halaman.';
+          loginErrorMsg.classList.remove('is-hidden');
+          return;
+        }
+        const email = adminEmailInput.value.trim();
+        const password = adminPasswordInput.value;
+        loginSubmitBtn.disabled = true;
+        try {
+          await signInWithEmailAndPassword(auth, email, password);
+          adminPasswordInput.value = '';
+          showToast('Berhasil masuk', 'Selamat datang di Halaman Kelola Taalum.id.');
+        } catch (err) {
+          loginErrorMsg.textContent = 'Email atau kata sandi salah. Periksa kembali akun Firebase Auth Anda.';
+          loginErrorMsg.classList.remove('is-hidden');
+          adminPasswordInput.select();
+        } finally {
+          loginSubmitBtn.disabled = false;
+        }
+        return;
+      }
+
+      /* Mode pratinjau lokal */
+      const entered = adminPasswordInput.value.trim();
+      const enteredHash = await hashPassword(entered);
+      const expectedHash = siteData.adminPasswordHash
+        ? siteData.adminPasswordHash
+        : await hashPassword(PREVIEW_ADMIN_PASSWORD);
+
+      if (enteredHash === expectedHash) {
+        isAdminLoggedIn = true;
+        syncViewWithRoute();
+        showToast('Berhasil masuk', 'Selamat datang di Halaman Kelola Taalum.id.');
+      } else {
+        loginErrorMsg.textContent = 'Sandi tidak sesuai. Silakan coba lagi.';
+        loginErrorMsg.classList.remove('is-hidden');
+        adminPasswordInput.select();
+      }
+    });
+
+    backToPublicFromLogin.addEventListener('click', navigateToPublic);
+    previewFromManagerBtn.addEventListener('click', navigateToPublic);
+
+    logoutAdminBtn.addEventListener('click', async () => {
+      if (isExternalFirebaseAuth && auth) {
+        try {
+          await signOut(auth);
+        } catch (_) {}
+      }
+      isAdminLoggedIn = false;
+      navigateToPublic();
+      showToast('Anda telah keluar', 'Sesi pengelola sudah ditutup.');
+    });
+
+    saveCloudBtn.addEventListener('click', saveToCloud);
+
+    document.querySelectorAll('.tab-btn').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        activeTab = tab.getAttribute('data-tab');
+        document.querySelectorAll('.tab-btn').forEach((t) => {
+          const isActive = t === tab;
+          t.classList.toggle('is-active', isActive);
+          t.setAttribute('aria-selected', String(isActive));
+        });
+        renderManagerTab();
+      });
+    });
+
+    /* Reset dengan konfirmasi 2 klik */
+    resetDataBtn.addEventListener('click', () => {
+      if (!resetConfirmArmed) {
+        resetConfirmArmed = true;
+        resetDataBtn.textContent = 'Klik lagi untuk Reset';
+        setTimeout(() => {
+          resetConfirmArmed = false;
+          resetDataBtn.textContent = 'Reset Awal';
+        }, 4000);
+        return;
+      }
+      resetConfirmArmed = false;
+      resetDataBtn.textContent = 'Reset Awal';
+      const keepPasswordHash = siteData.adminPasswordHash;
+      siteData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      siteData.adminPasswordHash = keepPasswordHash;
+      markUnsaved();
+      renderPublicView();
+      renderManagerTab();
+      showToast('Data dikembalikan', 'Klik "Simpan & Tayangkan" jika ingin menerapkannya online.');
+    });
+
+    /* Ekspor cadangan index.html */
+    downloadHtmlBtn.addEventListener('click', () => {
+      try {
+        const safeJson = JSON.stringify(siteData, null, 2).replace(/<\/script/gi, '<\\/script');
+        const replacement =
+          '/* __TAALUM_DATA_START__ */\n    const DEFAULT_DATA = ' +
+          safeJson +
+          ';\n    /* __TAALUM_DATA_END__ */';
+
+        const updatedHtml = INITIAL_HTML_SNAPSHOT.replace(
+          /\/\* __TAALUM_DATA_START__ \*\/[\s\S]*?\/\* __TAALUM_DATA_END__ \*\//,
+          replacement
+        );
+
+        const blob = new Blob([updatedHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        showToast('Cadangan HTML diunduh', 'File index.html terbaru sudah tersimpan di perangkat Anda.');
+      } catch (err) {
+        showToast('Gagal mengunduh', 'Terjadi kendala saat menyiapkan file HTML.');
+      }
+    });
+
+    /* Jalankan inisialisasi */
+    renderPublicView();
+    syncViewWithRoute();
+    initCloudSync();
+  </script>
+</body>
+</html>
