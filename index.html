@@ -220,6 +220,15 @@
       display: none !important;
     }
 
+    /* Tahan data bawaan agar tidak terlihat sebelum data Firebase siap. */
+    #publicView {
+      visibility: hidden;
+    }
+
+    #publicView.is-ready {
+      visibility: visible;
+    }
+
     /* =========================================================
        5. HEADER BRAND
        ========================================================= */
@@ -1773,7 +1782,8 @@
     }
 
     .animate-in {
-      animation: fadeUp 0.45s ease both;
+      /* Jangan animasikan saat refresh; cegah flash/kedipan awal halaman. */
+      animation: none;
     }
 
     .delay-1 { animation-delay: 0.06s; }
@@ -2200,6 +2210,10 @@
     const toastTitle = document.getElementById('toastTitle');
     const toastMessage = document.getElementById('toastMessage');
 
+    function revealPublicView() {
+      publicView.classList.add('is-ready');
+    }
+
     /* =========================================================
        MODUL 3: UTILITAS (SANITASI, URL, WHATSAPP, & TOAST)
        ========================================================= */
@@ -2385,11 +2399,14 @@
               renderManagerTab();
             }
           }
+          revealPublicView();
         },
         (error) => {
           console.error('Gagal menyinkronkan data:', error);
           isCloudReady = false;
           updateCloudStatusUI();
+          renderPublicView();
+          revealPublicView();
         }
       );
     }
@@ -2405,6 +2422,7 @@
         if (!rawConfig || !rawConfig.apiKey) {
           isCloudReady = false;
           updateCloudStatusUI();
+          revealPublicView();
           return;
         }
 
@@ -2445,6 +2463,8 @@
         console.error('Kendala koneksi cloud:', err);
         isCloudReady = false;
         updateCloudStatusUI();
+        renderPublicView();
+        revealPublicView();
       }
     }
 
