@@ -229,6 +229,16 @@
       visibility: visible;
     }
 
+    .initial-loader {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 180px;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
     /* =========================================================
        5. HEADER BRAND
        ========================================================= */
@@ -1826,6 +1836,10 @@
       </button>
     </div>
 
+    <div id="initialLoader" class="initial-loader" role="status" aria-live="polite">
+      Memuat halaman…
+    </div>
+
     <!-- =======================================================
          TAMPILAN PENGUNJUNG (LINK IN BIO)
          ======================================================= -->
@@ -2121,6 +2135,45 @@
     };
     /* __TAALUM_DATA_END__ */
 
+    const SITE_DATA_CACHE_KEY = 'taalum-site-data-v1';
+
+    function mergeSiteData(data) {
+      const incoming = data && typeof data === 'object' ? data : {};
+      return {
+        adminPasswordHash: incoming.adminPasswordHash || '',
+        brand: Object.assign({}, DEFAULT_DATA.brand, incoming.brand || {}),
+        cta: Object.assign({}, DEFAULT_DATA.cta, incoming.cta || {}),
+        socials: Array.isArray(incoming.socials)
+          ? incoming.socials.map((item) => Object.assign({ enabled: true }, item))
+          : JSON.parse(JSON.stringify(DEFAULT_DATA.socials)),
+        links: Array.isArray(incoming.links)
+          ? incoming.links.map((item) => Object.assign({ enabled: true }, item))
+          : JSON.parse(JSON.stringify(DEFAULT_DATA.links)),
+        classes: Array.isArray(incoming.classes)
+          ? incoming.classes.map((item) => Object.assign({ enabled: true }, item))
+          : JSON.parse(JSON.stringify(DEFAULT_DATA.classes))
+      };
+    }
+
+    function readCachedSiteData() {
+      try {
+        const cached = localStorage.getItem(SITE_DATA_CACHE_KEY);
+        return cached ? mergeSiteData(JSON.parse(cached)) : null;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function cacheSiteData(data) {
+      try {
+        localStorage.setItem(SITE_DATA_CACHE_KEY, JSON.stringify(data));
+      } catch (err) {
+        /* Cache hanya akselerasi; kegagalan menyimpan tidak mengganggu halaman. */
+      }
+    }
+
+    const CACHED_SITE_DATA = readCachedSiteData();
+
     /* Sandi khusus mode pratinjau lokal (tidak dipakai jika EXTERNAL_CLOUD_CONFIG aktif) */
     const PREVIEW_ADMIN_PASSWORD = 'taalum2026';
 
@@ -2133,7 +2186,7 @@
       EXTERNAL_CLOUD_CONFIG.apiKey
     );
 
-    let siteData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    let siteData = CACHED_SITE_DATA || JSON.parse(JSON.stringify(DEFAULT_DATA));
     let isAdminLoggedIn = false;
     let activeTab = 'profil';
     let hasUnsavedChanges = false;
@@ -2187,6 +2240,7 @@
     const themeToggleBtn = document.getElementById('themeToggle');
     const themeLabelEl = document.getElementById('themeLabel');
     const publicView = document.getElementById('publicView');
+    const initialLoader = document.getElementById('initialLoader');
     const loginView = document.getElementById('loginView');
     const loginSubtitle = document.getElementById('loginSubtitle');
     const adminEmailGroup = document.getElementById('adminEmailGroup');
@@ -2212,6 +2266,7 @@
 
     function revealPublicView() {
       publicView.classList.add('is-ready');
+      initialLoader.classList.add('is-hidden');
     }
 
     /* =========================================================
@@ -2380,20 +2435,8 @@
         (snapshot) => {
           if (snapshot.exists()) {
             const incoming = snapshot.data();
-            siteData = {
-              adminPasswordHash: incoming.adminPasswordHash || '',
-              brand: Object.assign({}, DEFAULT_DATA.brand, incoming.brand || {}),
-              cta: Object.assign({}, DEFAULT_DATA.cta, incoming.cta || {}),
-              socials: Array.isArray(incoming.socials)
-                ? incoming.socials.map((s) => Object.assign({ enabled: true }, s))
-                : JSON.parse(JSON.stringify(DEFAULT_DATA.socials)),
-              links: Array.isArray(incoming.links)
-                ? incoming.links.map((l) => Object.assign({ enabled: true }, l))
-                : DEFAULT_DATA.links,
-              classes: Array.isArray(incoming.classes)
-                ? incoming.classes.map((c) => Object.assign({ enabled: true }, c))
-                : DEFAULT_DATA.classes
-            };
+            siteData = mergeSiteData(incoming);
+            cacheSiteData(siteData);
             renderPublicView();
             if (isAdminLoggedIn && !hasUnsavedChanges) {
               renderManagerTab();
@@ -3534,10 +3577,14 @@
         loginView.classList.add('is-hidden');
         managerView.classList.add('is-hidden');
         pageShell.classList.remove('is-manager');
+        if (!publicView.classList.contains('is-ready')) {
+          initialLoader.classList.remove('is-hidden');
+        }
         renderPublicView();
         return;
       }
 
+      initialLoader.classList.add('is-hidden');
       publicView.classList.add('is-hidden');
       if (isAdminLoggedIn) {
         loginView.classList.add('is-hidden');
@@ -3730,6 +3777,9 @@
 
     /* Jalankan inisialisasi */
     renderPublicView();
+    if (CACHED_SITE_DATA) {
+      revealPublicView();
+    }
     syncViewWithRoute();
     initCloudSync();
   </script>
